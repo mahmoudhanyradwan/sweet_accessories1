@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | إدارة Sweet Accessories{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <img src="{% static 'css/../img/logo.png' %}" height="40px" style="margin-right: 10px;">
+        إدارة Sweet Accessories 💖
+    </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}
+{% endblock %}
+
+{% block extrahead %}
+<style>
+:root {
+    --primary-pink: #ff69b4;
+    --light-pink: #ffb6c1;
+}
+
+#header {
+    background: linear-gradient(135deg, var(--primary-pink), var(--light-pink));
+}
+
+#branding h1 {
+    color: white !important;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: linear-gradient(135deg, var(--primary-pink), var(--light-pink));
+}
+
+div.breadcrumbs {
+    background: var(--light-pink);
+}
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: var(--primary-pink);
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover {
+    background: var(--light-pink);
+}
+
+.selector-chosen h2 {
+    background: var(--primary-pink) !important;
+}
+</style>
+{% endblock %}

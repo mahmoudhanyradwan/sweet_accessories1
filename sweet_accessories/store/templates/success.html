@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تم بنجاح - Sweet Accessories{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="success-animation mb-4">
+                <div class="success-checkmark">
+                    <div class="check-icon">
+                        <span class="icon-line line-tip"></span>
+                        <span class="icon-line line-long"></span>
+                        <div class="icon-circle"></div>
+                        <div class="icon-fix"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-content">
+                <h1 class="display-4 text-success mb-3">تم بنجاح! 🎉</h1>
+                
+                <div class="success-message mb-4">
+                    <p class="lead mb-3">
+                        {% if 'contact' in request.path %}
+                        تم إرسال رسالتك بنجاح! فريق الدعم هيواصل معاكي في أقرب وقت ممكن.
+                        {% else %}
+                        تم إرسال طلبك بنجاح! هنراجع الدفع وهنكلمك قريب علشان نؤكد الطلب.
+                        {% endif %}
+                    </p>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <div>
+                                <strong>معلومة مهمة:</strong>
+                                <p class="mb-0 mt-1">
+                                    {% if 'contact' in request.path %}
+                                    بنرد على كل الرسائل خلال ساعة كحد أقصى. لو محتاجة حاجة مستعجلة، 
+                                    تقدري تتواصلي معانا على السوشيال ميديا.
+                                    {% else %}
+                                    هيتم مراجعة عملية الدفع خلال 24 ساعة كحد أقصى. 
+                                    هيوصلك تأكيد الطلب على الواتساب أو التليفون.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-steps mb-5">
+                    <h5 class="mb-3">إيه اللي بعد كده؟</h5>
+                    <div class="steps-timeline">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>مراجعة الطلب</strong>
+                                <p class="mb-0 small">فريقنا هيراجع تفاصيل طلبك ويتأكد من عملية الدفع</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>التواصل معاكي</strong>
+                                <p class="mb-0 small">هنتصل بيكي أو نرسللك رسالة تأكيد على الواتساب</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>شحن الطلب</strong>
+                                <p class="mb-0 small">هيتم تجهيز طلبك وشحنه في أسرع وقت ممكن</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-actions">
+                    <div class="d-grid gap-2 d-md-flex justify-content-center">
+                        <a href="{% url 'home' %}" class="btn btn-pink btn-lg px-4">
+                            <i class="fas fa-home me-2"></i>
+                            روحي للرئيسية
+                        </a>
+                        <a href="{% url 'contact' %}" class="btn btn-outline-pink btn-lg px-4">
+                            <i class="fas fa-envelope me-2"></i>
+                            كلمينا تاني
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="thank-you-message mt-5 p-4 bg-light rounded">
+                    <h6 class="text-pink mb-2">
+                        <i class="fas fa-heart me-2"></i>
+                        شكرًا لثقتك في Sweet Accessories!
+                    </h6>
+                    <p class="mb-0 small text-muted">
+                        ثقتك فينا شرف كبير بنحاول نستحقه دايًا. promise هنفضل دايًا بنعمل اللي علينا 
+                        علشان نقدملكي أفضل تجربة تسوق ممكنة 💖
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.success-animation {
+    margin: 0 auto;
+}
+
+.check-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 50%;
+    box-sizing: content-box;
+    border: 4px solid #4CAF50;
+}
+
+.check-icon::before {
+    top: 3px;
+    left: -2px;
+    width: 30px;
+    transform-origin: 100% 50%;
+    border-radius: 100px 0 0 100px;
+}
+
+.check-icon::after {
+    top: 0;
+    left: 30px;
+    width: 60px;
+    transform-origin: 0 50%;
+    border-radius: 0 100px 100px 0;
+    animation: rotate-circle 4.25s ease-in;
+}
+
+.check-icon::before, .check-icon::after {
+    content: '';
+    height: 100px;
+    position: absolute;
+    background: #FFFFFF;
+    transform: rotate(-45deg);
+}
+
+.icon-line {
+    height: 5px;
+    background-color: #4CAF50;
+    display: block;
+    border-radius: 2px;
+    position: absolute;
+    z-index: 10;
+}
+
+.line-tip {
+    top: 46px;
+    left: 14px;
+    width: 25px;
+    transform: rotate(45deg);
+    animation: icon-line-tip 0.75s;
+}
+
+.line-long {
+    top: 38px;
+    right: 8px;
+    width: 47px;
+    transform: rotate(-45deg);
+    animation: icon-line-long 0.75s;
+}
+
+.icon-circle {
+    top: -4px;
+    left: -4px;
+    z-index: 10;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: absolute;
+    box-sizing: content-box;
+    border: 4px solid rgba(76, 175, 80, .5);
+}
+
+.icon-fix {
+    top: 8px;
+    width: 5px;
+    left: 26px;
+    z-index: 1;
+    height: 85px;
+    position: absolute;
+    transform: rotate(-45deg);
+    background-color: #FFFFFF;
+}
+
+@keyframes rotate-circle {
+    0% { transform: rotate(-45deg); }
+    5% { transform: rotate(-45deg); }
+    12% { transform: rotate(-405deg); }
+    100% { transform: rotate(-405deg); }
+}
+
+@keyframes icon-line-tip {
+    0% { width: 0; left: 1px; top: 19px; }
+    54% { width: 0; left: 1px; top: 19px; }
+    70% { width: 50px; left: -8px; top: 37px; }
+    84% { width: 17px; left: 21px; top: 48px; }
+    100% { width: 25px; left: 14px; top: 45px; }
+}
+
+@keyframes icon-line-long {
+    0% { width: 0; right: 46px; top: 54px; }
+    65% { width: 0; right: 46px; top: 54px; }
+    84% { width: 55px; right: 0px; top: 35px; }
+    100% { width: 47px; right: 8px; top: 38px; }
+}
+
+.steps-timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 2rem 0;
+}
+
+.steps-timeline::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e9ecef;
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-pink);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.step-content {
+    text-align: center;
+    max-width: 120px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Sweet Accessories{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <!-- مسار التنقل -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-pink">الرئيسية</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- صورة المنتج -->
+        <div class="col-lg-6 mb-4">
+            <div class="product-image-main text-center">
+                <img src="{{ product.image_url }}" class="img-fluid rounded-3 shadow" alt="{{ product.name }}" style="max-height: 500px; object-fit: cover;">
+            </div>
+        </div>
+        
+        <!-- تفاصيل المنتج -->
+        <div class="col-lg-6">
+            <div class="product-details">
+                <h1 class="product-title mb-3">{{ product.name }}</h1>
+                
+                <!-- السعر -->
+                <div class="product-price-section mb-4 p-3 bg-light-pink rounded">
+                    <span class="product-price display-4 fw-bold text-pink">{{ product.price }}</span>
+                    <span class="product-currency fs-4 text-dark">جنيه</span>
+                </div>
+                
+                <!-- الوصف -->
+                <div class="product-description-section mb-4">
+                    <h5 class="section-title mb-3">
+                        <i class="fas fa-info-circle me-2 text-pink"></i>
+                        وصف المنتج
+                    </h5>
+                    <p class="product-description lead">{{ product.description }}</p>
+                </div>
+                
+                <!-- المميزات -->
+                <div class="product-features mb-4">
+                    <h5 class="section-title mb-3">
+                        <i class="fas fa-star me-2 text-pink"></i>
+                        مميزات المنتج
+                    </h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="feature-item mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <span>جودة عالية</span>
+                            </div>
+                            <div class="feature-item mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <span>تصميم أنيق</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="feature-item mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <span>مناسب لكل المناسبات</span>
+                            </div>
+                            <div class="feature-item mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <span>ضمان الجودة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- أزرار الشراء -->
+                <div class="product-actions">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'checkout' product.pk %}" class="btn btn-pink btn-lg py-3">
+                            <i class="fas fa-shopping-bag me-2"></i>
+                            اطلبي الآن - {{ product.price }} جنيه
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-pink btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            شوفي منتجات تانية
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- ضمان المتجر -->
+                <div class="product-guarantee mt-4 p-3 bg-light rounded">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-shield-alt text-pink fa-2x me-3"></i>
+                        <div>
+                            <h6 class="mb-1">ضمان Sweet Accessories</h6>
+                            <p class="mb-0 text-muted">إرجاع مجاني خلال 7 أيام - دعم فوري 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- منتجات مشابهة -->
+    <div class="related-products mt-5 pt-5 border-top">
+        <h3 class="section-title mb-4">منتجات ممكن تعجبك كمان 🌸</h3>
+        <div class="row">
+            {% for related_product in related_products %}
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card product-card h-100">
+                    <div class="product-image-container">
+                        <img src="{{ related_product.image_url }}" class="card-img-top product-image" alt="{{ related_product.name }}" style="height: 200px; object-fit: cover;">
+                        <div class="product-overlay">
+                            <a href="{% url 'product_detail' related_product.pk %}" class="btn btn-pink btn-sm">
+                                <i class="fas fa-eye me-1"></i>
+                                شوفي التفاصيل
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title product-name">{{ related_product.name }}</h6>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="product-price">{{ related_product.price }} جنيه</span>
+                            <a href="{% url 'checkout' related_product.pk %}" class="btn btn-outline-pink btn-sm">
+                                <i class="fas fa-shopping-bag me-1"></i>
+                                اطلبي
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 105, 180, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.section-title {
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(135deg, #ff69b4, #db7093);
+    border-radius: 2px;
+}
+
+.bg-light-pink {
+    background-color: #fff0f5 !important;
+}
+</style>
+{% endblock %}

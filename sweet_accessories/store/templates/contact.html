@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}اتصل بنا - Sweet Accessories{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-pink mb-3">كلمينا واحنا معاكي 💌</h1>
+                <p class="lead">أي استفسار، سؤال، أو ملاحظة - احنا هنا علشانك في أي وقت</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card contact-card shadow-sm">
+                        <div class="card-header bg-pink text-white py-3">
+                            <h4 class="mb-0">
+                                <i class="fas fa-envelope me-2"></i>
+                                ابعتيلنا رسالة
+                            </h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form method="post">
+                                {% csrf_token %}
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        {% bootstrap_field form.name %}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        {% bootstrap_field form.phone %}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    {% bootstrap_field form.message %}
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-pink btn-lg py-3">
+                                        <i class="fas fa-paper-plane me-2"></i>
+                                        إرسال الرسالة
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="contact-info-card">
+                        <div class="info-item mb-4">
+                            <div class="info-icon">
+                                <i class="fas fa-clock text-pink"></i>
+                            </div>
+                            <div class="info-content">
+                                <h6>أوقات العمل</h6>
+                                <p class="mb-0">24/7</p>
+                                <small class="text-muted">خدمة العملاء متاحة طوال اليوم</small>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item mb-4">
+                            <div class="info-icon">
+                                <i class="fas fa-reply text-pink"></i>
+                            </div>
+                            <div class="info-content">
+                                <h6>مدة الرد</h6>
+                                <p class="mb-0">أقل من ساعة</p>
+                                <small class="text-muted">بنرد على كل الرسائل في أسرع وقت</small>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item mb-4">
+                            <div class="info-icon">
+                                <i class="fas fa-shipping-fast text-pink"></i>
+                            </div>
+                            <div class="info-content">
+                                <h6>التوصيل</h6>
+                                <p class="mb-0">كل محافظات مصر</p>
+                                <small class="text-muted">توصيل سريع وآمن لكل أنحاء الجمهورية</small>
+                            </div>
+                        </div>
+                        
+                        <div class="social-contact mt-4">
+                            <h6 class="mb-3">تواصل معانا على:</h6>
+                            <div class="d-flex gap-2">
+                                <a href="https://www.tiktok.com/@sweet.accessories2" class="btn btn-outline-pink btn-sm flex-fill" target="_blank">
+                                    <i class="fab fa-tiktok me-1"></i>
+                                    TikTok
+                                </a>
+                                <a href="https://www.instagram.com/sweet_accessories50" class="btn btn-outline-pink btn-sm flex-fill" target="_blank">
+                                    <i class="fab fa-instagram me-1"></i>
+                                    Instagram
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-guarantee mt-5 p-4 bg-light-pink rounded text-center">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        <i class="fas fa-shield-alt fa-3x text-pink"></i>
+                    </div>
+                    <div class="col-md-10">
+                        <h4 class="text-pink mb-2">متقلقيش، احنا هنا علشانك!</h4>
+                        <p class="mb-0">
+                            أي مشكلة، استفسار، أو حتى مجرد سؤال - فريق الدعم بتاعنا متخصص في مساعدتك 
+                            ويقدملوكي أفضل حلول. ثقي أن راحتك ورضاك هم أهم حاجة عندنا.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

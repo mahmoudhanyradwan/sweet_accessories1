@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}اطلبي {{ product.name }} - Sweet Accessories{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="checkout-steps mb-4">
+                <div class="steps">
+                    <div class="step active">
+                        <span class="step-number">1</span>
+                        <span class="step-text">المعلومات الشخصية</span>
+                    </div>
+                    <div class="step active">
+                        <span class="step-number">2</span>
+                        <span class="step-text">الدفع</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <span class="step-text">تأكيد الطلب</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card checkout-card shadow-sm">
+                        <div class="card-header bg-pink text-white py-3">
+                            <h4 class="mb-0">
+                                <i class="fas fa-shopping-bag me-2"></i>
+                                اكتملي طلبك 💖
+                            </h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form method="post" enctype="multipart/form-data" id="checkoutForm">
+                                {% csrf_token %}
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        {% bootstrap_field form.customer_name %}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        {% bootstrap_field form.phone_number %}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {% bootstrap_field form.address %}
+                                </div>
+                                
+                                <div class="payment-section border-top pt-4 mt-4">
+                                    <h5 class="mb-4">
+                                        <i class="fas fa-wallet me-2 text-pink"></i>
+                                        طريقة الدفع
+                                    </h5>
+                                    
+                                    <div class="mb-3">
+                                        {% bootstrap_field form.wallet %}
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        {% bootstrap_field form.transaction_id %}
+                                        <div class="form-text text-muted">
+                                            رقم العملية اللي هيظهرلك بعد ما تعملي التحويل
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        {% bootstrap_field form.transaction_image %}
+                                        <div class="form-text text-muted">
+                                            اختياري - صورة من إشعار التحويل علشان نساعد في المراجعة أسرع
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="wallet-instructions p-3 bg-light rounded mb-4">
+                                    <h6 class="text-pink mb-3">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        خطوات الدفع:
+                                    </h6>
+                                    <ol class="mb-0">
+                                        <li>اختاري نوع المحفظة اللي هتحولي منها</li>
+                                        <li>هنعرضلك رقم المحفظة اللي تحولي عليه</li>
+                                        <li>اعملي التحويل واكتبي رقم العملية في الحقل المخصص</li>
+                                        <li>ممكن ترفقي صورة من التحويل علشان نضمن دقة المراجعة</li>
+                                    </ol>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-pink btn-lg py-3">
+                                        <i class="fas fa-paper-plane me-2"></i>
+                                        أكمل الطلب وأحفظي تفاصيل الدفع
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card order-summary-card shadow-sm sticky-top">
+                        <div class="card-header bg-light py-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-receipt me-2"></i>
+                                ملخص الطلب
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="ordered-product mb-3">
+                                <div class="d-flex align-items-center">
+                                    <img src="{{ product.image_url }}" class="checkout-product-image me-3" alt="{{ product.name }}">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1">{{ product.name }}</h6>
+                                        <p class="text-muted mb-0 small">{{ product.description|truncatewords:8 }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="order-summary">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>سعر المنتج:</span>
+                                    <span class="fw-bold">{{ product.price }} جنيه</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>تكلفة التوصيل:</span>
+                                    <span class="fw-bold text-success">مجاني</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="fw-bold">الإجمالي:</span>
+                                    <span class="fw-bold text-pink fs-5">{{ product.price }} جنيه</span>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-info p-3 bg-light rounded">
+                                <h6 class="mb-2">
+                                    <i class="fas fa-shipping-fast me-2 text-pink"></i>
+                                    معلومات التوصيل
+                                </h6>
+                                <p class="small mb-0">
+                                    الطلب هيوصل خلال 2-5 أيام عمل. هيتم التواصل معاكي للتأكيد قبل الشحن.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sweet Accessories - إكسسوارات بناتي{% endblock %}</title>
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="navbar navbar-expand-lg navbar-dark pink-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+                <i class="fas fa-gem me-2"></i>
+                Sweet Accessories
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'home' %}">
+                            <i class="fas fa-home me-1"></i>
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">
+                            <i class="fas fa-envelope me-1"></i>
+                            اتصل بنا
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الرسائل التنبيهية -->
+    {% if messages %}
+    <div class="container mt-5 pt-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="fas 
+                    {% if message.tags == 'success' %}fa-check-circle
+                    {% elif message.tags == 'error' %}fa-exclamation-circle
+                    {% else %}fa-info-circle{% endif %} 
+                    me-2"></i>
+                <span>{{ message }}</span>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="pink-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-gem me-2"></i>
+                        Sweet Accessories
+                    </h5>
+                    <p class="mb-3">متجرك المفضل للإكسسوارات البناتي الأنيقة والعصرية. كل قطعة مختارة بعناية علشان تليق بيكي.</p>
+                    <div class="store-info">
+                        <p class="mb-1"><i class="fas fa-clock me-2"></i>خدمة العملاء: 24/7</p>
+                        <p class="mb-0"><i class="fas fa-shipping-fast me-2"></i>توصيل لكل أنحاء مصر</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="{% url 'home' %}" class="text-light text-decoration-none hover-pink">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                الرئيسية
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="{% url 'contact' %}" class="text-light text-decoration-none hover-pink">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                اتصل بنا
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">تابعينا على السوشيال ميديا</h5>
+                    <p class="mb-3">كوني أول من يشوف الجديد والأحدث من الإكسسوارات</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@sweet.accessories2" class="social-link me-3" target="_blank" title="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sweet_accessories50" class="social-link me-3" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61575829026241" class="social-link" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook fa-lg"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="payment-methods mt-4">
+                        <h6 class="fw-bold mb-2">طرق الدفع المتاحة:</h6>
+                        <div class="d-flex flex-wrap">
+                            <span class="badge bg-light text-dark me-2 mb-2">فودافون كاش</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">وي باي</span>
+                            <span class="badge bg-light text-dark mb-2">انستا باي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="bg-light my-4">
+            
+            <div class="text-center">
+                <p class="mb-0">
+                    &copy; 2024 Sweet Accessories. كل الحقوق محفوظة. 
+                    <span class="d-block d-md-inline">صنع بكل 💖 علشانك</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- السكريبتات -->
+    <script>
+    // ديناميكية أرقام المحافظ
+    document.addEventListener('DOMContentLoaded', function() {
+        const walletSelect = document.getElementById('id_wallet');
+        if (walletSelect) {
+            walletSelect.addEventListener('change', function() {
+                const walletId = this.value;
+                const walletInfo = document.getElementById('wallet-number-info');
+                
+                if (walletInfo) {
+                    walletInfo.remove();
+                }
+                
+                if (walletId) {
+                    fetch(`/get-wallet-number/${walletId}/`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.wallet_number) {
+                                const infoDiv = document.createElement('div');
+                                infoDiv.id = 'wallet-number-info';
+                                infoDiv.className = 'alert alert-success mt-3 animate-fade-in';
+                                infoDiv.innerHTML = `
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-wallet me-2"></i>
+                                        <div>
+                                            <strong class="d-block">${data.wallet_name}</strong>
+                                            <span class="fw-bold fs-5">${data.wallet_number}</span>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0 mt-2 text-sm">احفظي رقم العملية بعد التحويل وأدخليه في الحقل المخصص</p>
+                                `;
+                                this.parentNode.appendChild(infoDiv);
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
